@@ -13,6 +13,8 @@ use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\BackOffice\PesananController;
 use App\Http\Controllers\BackOffice\PengaturanTokoController;
+use App\Http\Controllers\BackOffice\AgendaController;
+
 
 
 Route::get('/', [HalamanController::class, 'home'])->name('home');
@@ -66,7 +68,22 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
 
          Route::resource('kategori', KategoriController::class)->except(['show']);
          Route::resource('produk', ProdukBackOffice::class)->except(['show']);
+
+        Route::controller(AgendaController::class)->prefix('agenda')->name('agenda.')->group(function () {
+            Route::get('/data', 'data')->name('data');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{agenda}', 'update')->name('update');
+            Route::patch('/{agenda}/geser', 'geser')->name('geser');
+            Route::delete('/{agenda}', 'destroy')->name('destroy');
+        });
+
+
     });
+
+      // pesanan
+    Route::get('/pesanan',                  [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{pesanan}',        [PesananController::class, 'show'])->name('pesanan.show');
+    Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'ubahStatus'])->name('pesanan.status');
 
     Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])->name('pengaturan_toko.edit');
 Route::put('/pengaturan-toko', [PengaturanTokoController::class, 'update'])->name('pengaturan_toko.update');
