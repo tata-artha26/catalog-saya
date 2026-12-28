@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
             $middleware->alias([
         'admin' => \App\Http\Middleware\PastikanAdmin::class,
     ]);
@@ -22,7 +23,6 @@ return Application::configure(basePath: dirname(__DIR__))
     $middleware->redirectGuestsTo(fn () => route('back_office.login'));
 
     // Tamu yang mencoba masuk area terkunci diantar ke login back office
-    $middleware->redirectGuestsTo(fn () => route('back_office.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
