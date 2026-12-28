@@ -12,10 +12,11 @@ use App\Http\Controllers\BahasaController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\BackOffice\PesananController;
+use App\Http\Controllers\BackOffice\PengaturanTokoController;
 
 
 Route::get('/', [HalamanController::class, 'home'])->name('home');
-Route::get('/kontak', [HalamanController::class, 'kontak'])->name('kontak');
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 
 Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 // {produk:slug} artinya: carikan produk berdasarkan kolom slug
@@ -33,11 +34,19 @@ Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranj
 
 });
 
+
 Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout.')->group(function () {
-    Route::get('/',        'index')->name('index');
-    Route::post('/',       'proses')->name('proses');
+    Route::get('/', 'index')->name('index');
+    Route::post('/', 'proses')->name('proses');
     Route::get('/selesai/{pesanan:kode_pesanan}', 'selesai')->name('selesai');
+
+    // ---- baru di Pertemuan 9 ----
+    Route::get('/belum-bayar/{pesanan:kode_pesanan}', 'belumBayar')->name('belum_bayar');
+    Route::post('/bayar/{pesanan:kode_pesanan}', 'bayar')
+        ->middleware('throttle:5,1')
+        ->name('bayar');
 });
+
 
 Route::get('/pesanan',                  [PesananController::class, 'index'])->name('pesanan.index');
 Route::get('/pesanan/{pesanan}',        [PesananController::class, 'show'])->name('pesanan.show');
@@ -58,4 +67,8 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
          Route::resource('kategori', KategoriController::class)->except(['show']);
          Route::resource('produk', ProdukBackOffice::class)->except(['show']);
     });
+
+    Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])->name('pengaturan_toko.edit');
+Route::put('/pengaturan-toko', [PengaturanTokoController::class, 'update'])->name('pengaturan_toko.update');
+
 });
