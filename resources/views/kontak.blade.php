@@ -1,92 +1,52 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak')
-
 @section('content')
-    <!-- Breadcrumbs -->
-    <section id="breadcrumbs" class="pt-6 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <ol class="list-reset flex">
-                <li><a href="{{ route('home') }}" class="font-semibold hover:text-primary">{{__('web.beranda')}}</a></li>
-                <li><span class="mx-2">&gt;</span></li>
-                <li>{{__('web.kontak')}}</li>
-            </ol>
-        </div>
-    </section>
+<section class="container mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Kontak Kami</h1>
 
-    <!-- Contact -->
-    <section id="contact" class="py-16">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-12 lg:mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold mb-4">Hubungi <span class="text-primary">Kami</span></h2>
-                <p class="text-gray-txt">Punya pertanyaan atau butuh bantuan? Tim kami siap membantu Anda.</p>
-            </div>
+    <div class="kontak-grid">
+        <div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-3">{{ $toko->nama_toko }}</h2>
+                <p class="mb-2">{{ $toko->alamat }}</p>
+                @if ($toko->telepon) <p class="mb-2">Telepon: {{ $toko->telepon }}</p> @endif
+                @if ($toko->email) <p class="mb-4">Email: {{ $toko->email }}</p> @endif
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Info -->
-                <div class="space-y-6">
-                    <div class="bg-white p-6 rounded-lg shadow-lg flex items-start">
-                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 shrink-0">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold mb-1">{{__('web.alamat')}}</h3>
-                            <p>123 Street Name, Paris, France</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-lg shadow-lg flex items-start">
-                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 shrink-0">
-                            <i class="fas fa-phone-alt"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold mb-1">{{__('web.telepon')}}</h3>
-                            <p class="text-xl font-bold">(123) 456-7890</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-lg shadow-lg flex items-start">
-                        <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 shrink-0">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold mb-1">{{__('web.email')}}</h3>
-                            <a href="mailto:info@company.com" class="underline">info@company.com</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Form -->
-                <div class="bg-white p-8 rounded-lg shadow-lg">
-                    <h3 class="text-2xl font-semibold mb-6">{{__('web.kirim_pesan')}}</h3>
-                    <form class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">{{__('web.nama_lengkap')}}</label>
-                                <input type="text" id="nama" name="nama" placeholder="Nama lengkap"
-                                    class="w-full px-3 py-2 border border-gray-line rounded-md focus:outline-none focus:ring-primary focus:border-primary">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">{{__('web.email')}}</label>
-                                <input type="email" id="email" name="email" placeholder="email@contoh.com"
-                                    class="w-full px-3 py-2 border border-gray-line rounded-md focus:outline-none focus:ring-primary focus:border-primary">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="subjek" class="block text-sm font-medium text-gray-700 mb-1">{{__('web.subjek')}}</label>
-                            <input type="text" id="subjek" name="subjek" placeholder="Subjek pesan"
-                                class="w-full px-3 py-2 border border-gray-line rounded-md focus:outline-none focus:ring-primary focus:border-primary">
-                        </div>
-                        <div>
-                            <label for="pesan" class="block text-sm font-medium text-gray-700 mb-1">{{__('web.pesan')}}</label>
-                            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..."
-                                class="w-full px-3 py-2 border border-gray-line rounded-md focus:outline-none focus:ring-primary focus:border-primary"></textarea>
-                        </div>
-                        <button type="submit"
-                            class="bg-primary border border-primary hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-6 rounded-full">{{__('web.kirim_pesan')}}                                         </button>
-                    </form>
-                </div>
+                <a href="{{ $toko->urlBukaPeta() }}" target="_blank" rel="noopener"
+                   class="tombol-peta tombol-utama">Buka di Google Maps</a>
+                <a href="{{ $toko->urlPetunjukArah() }}" target="_blank" rel="noopener"
+                   class="tombol-peta">Petunjuk Arah</a>
             </div>
         </div>
-    </section>
+
+        <div>
+            @if ($toko->urlSematan())
+                <div class="wadah-peta">
+                    <iframe src="{{ $toko->urlSematan() }}"
+                            title="Peta lokasi {{ $toko->nama_toko }}"
+                            loading="lazy" allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            @else
+                <div class="peta-cadangan">
+                    <p class="font-semibold mb-1">Peta belum tersedia</p>
+                    <p class="mb-0">Gunakan tombol <strong>Buka di Google Maps</strong> untuk melihat lokasi toko.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+</section>
+
+<style>
+    .kontak-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { .kontak-grid { grid-template-columns: 1fr 2fr; align-items: start; } }
+    .wadah-peta { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .wadah-peta iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .peta-cadangan { border: 2px dashed #cbd5e1; border-radius: .5rem; padding: 2rem; text-align: center; color: #475569; background: #f8fafc; }
+    .tombol-peta { display: block; text-align: center; padding: .6rem 1rem; border-radius: .4rem; border: 1px solid #1F3864; color: #1F3864; margin-top: .5rem; font-weight: 600; }
+    .tombol-utama { background: #1F3864; color: #fff; }
+    @media (max-width: 640px) { .wadah-peta { aspect-ratio: 4 / 3; } }
+</style>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=KUNCI&loading=async&callback=siapkanPeta&language=id&region=ID"></script>
 @endsection

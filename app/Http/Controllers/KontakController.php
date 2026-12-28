@@ -1,15 +1,13 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Http\Controllers;
 
-use Illuminate\View\View;
+use App\Models\PengaturanToko;
 
 class KontakController extends Controller
 {
-    public function __invoke(): View
+    public function index()
     {
-        return view('kontak');
+        return view('kontak', ['toko' => PengaturanToko::utama()]);
     }
 }
