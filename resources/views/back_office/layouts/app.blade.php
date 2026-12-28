@@ -6,10 +6,14 @@
 
     <title>@yield('judul', 'Back Office') — Toko Saya</title>
 
+    {{-- Pertemuan 14: token CSRF untuk fetch() di kalender.js --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
   @vite('resources/css/app.css')
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('admin/css/adminlte.css') }}">
+     @stack('css')
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
 
